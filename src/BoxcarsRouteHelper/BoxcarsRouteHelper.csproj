@@ -95,7 +95,7 @@
     <Content Include="Strap.html" />
     <Content Include="css\boxcars.css" />
     <Content Include="Bootswatch.html" />
-    <Content Include="Index.html" />
+    <Content Include="index.html" />
     <Content Include="UnitedKingdom.html" />
     <Content Include="UnitedStates.html" />
     <Content Include="js\boxcars.js" />
