@@ -17,3 +17,11 @@ You only need Visual Studio (on Windows) to regenerate the data files with the o
 
 - [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and known issues
 - [Hosting on Fly.io](docs/hosting.md): how to test and deploy the site
+- [Great Britain payoff chart](docs/Boxcars20chart201.pdf) (PDF): the game's own chart, for checking the UK payouts
+
+## Credits
+
+Boxcars is published by [Rio Grande Games](http://riograndegames.com/Game/1270-BOXCARS). The game data and the
+payoff chart in `docs/` come from the game and belong to their respective owners. The chart PDF was downloaded
+from [BoardGameGeek](https://boardgamegeek.com). This is an unofficial fan project, not affiliated with or
+endorsed by Rio Grande Games.

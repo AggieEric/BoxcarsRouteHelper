@@ -60,9 +60,8 @@ also has extra rows below the 67 cities, which the payout generator no longer sk
 
 Data:
 
-- **Peterborough to Peebles pays $0.** It is almost certainly a data-entry error: nearby cities pay
-  $11,000 to $19,000 to Peebles. The spreadsheet has the same value, so correct it there after checking the
-  game. The only other $0 pairs, San Francisco/Oakland and St Paul/Minneapolis, are neighboring cities.
+- **Peterborough to Peebles pays $0, but should pay $17,000** according to the
+  [payoff chart](Boxcars20chart201.pdf). The spreadsheet has the same error, so correct it there too. The only other $0 pairs, San Francisco/Oakland and St Paul/Minneapolis, are neighboring cities.
 
 Behavior (each reproduced in a browser):
 
