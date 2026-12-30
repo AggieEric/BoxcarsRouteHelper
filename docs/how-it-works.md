@@ -46,6 +46,8 @@ City order matters: the payout grid's rows and columns follow it.
 
 In December 2026 the generated files were compared with `Data/BoxcarsData.xlsx`, and every city, region,
 destination and payout matched. The payout grids are symmetric and every possible roll has a destination.
+Peterborough to Peebles was then corrected from $0 to $17,000 in both, using the
+[UK payoff chart](Boxcars20chart201.pdf). Two US pairs do pay $0: San Francisco/Oakland and St Paul/Minneapolis.
 
 ### Regenerating
 
@@ -57,11 +59,6 @@ file names (`UK-Payouts` to `Payouts`, `Cities_UK.js` to `Cities.js`, and so on)
 also has extra rows below the 67 cities, which the payout generator no longer skips.
 
 ## Known issues
-
-Data:
-
-- **Peterborough to Peebles pays $0, but should pay $17,000** according to the
-  [payoff chart](Boxcars20chart201.pdf). The spreadsheet has the same error, so correct it there too. The only other $0 pairs, San Francisco/Oakland and St Paul/Minneapolis, are neighboring cities.
 
 Behavior (each reproduced in a browser):
 
