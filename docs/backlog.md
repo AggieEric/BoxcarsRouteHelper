@@ -54,3 +54,5 @@ Still open: whether to track only trips, or money as well (purchases, fees and c
 - [x] Host the site on Fly.io (December 2026)
 - [x] Correct the Peterborough to Peebles payout (December 2026)
 - [x] Fix the input bugs and add browser tests (December 2026)
+- [x] Support keyboard entry in the Destinations view (December 2026)
+- [x] Fix the Rio Grande Games link, which redirected to a misspelled page (December 2026)

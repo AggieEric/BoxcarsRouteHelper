@@ -1,6 +1,6 @@
 # BoxcarsRouteHelper
 
-A helper webpage for players of the board game [Boxcars](http://riograndegames.com/Game/1270-BOXCARS).
+A helper webpage for players of the board game [Boxcars](https://www.riograndegames.com/games/boxcars/).
 It covers the United States and United Kingdom maps and does two things:
 
 - **Destinations:** turns a pair of dice rolls into a region and a destination city, and shows the payout from your origin.
@@ -32,7 +32,7 @@ To watch them in your own browser, run `python3 tests/run.py --serve` and open t
 
 ## Credits
 
-Boxcars is published by [Rio Grande Games](http://riograndegames.com/Game/1270-BOXCARS). The game data and the
+Boxcars is published by [Rio Grande Games](https://www.riograndegames.com/games/boxcars/). The game data and the
 payoff chart in `docs/` come from the game and belong to their respective owners. The chart PDF was downloaded
 from [BoardGameGeek](https://boardgamegeek.com). This is an unofficial fan project, not affiliated with or
 endorsed by Rio Grande Games.
