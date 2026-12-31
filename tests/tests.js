@@ -24,7 +24,10 @@
 
     // ---- Helpers ----
 
-    function test(name, body) { tests.push({ name: name, body: body }); }
+    // Every test names the specs it proves, from docs/intent/helper/specs.md, separated by spaces.
+    function test(specs, name, body) {
+        tests.push({ specs: specs.split(' '), name: name, body: body });
+    }
 
     function load(page) {
         errors = [];
@@ -32,7 +35,7 @@
             frame.onload = function () {
                 var win = frame.contentWindow;
                 win.addEventListener('error', function (e) { errors.push(e.message); });
-                if (!win.Boxcars || !win.Boxcars.Data.cities) {
+                if (!win.Boxcars || !win.Boxcars.Data || !win.Boxcars.Data.cities || !win.Boxcars.Routes) {
                     reject(new Error('Page did not load completely: ' + page));
                     return;
                 }
@@ -95,21 +98,21 @@
     // ---- Tests ----
 
     maps.forEach(function (map) {
-        function mapTest(name, body) {
-            test(map.page.replace('.html', '') + ': ' + name, function () {
+        function mapTest(specs, name, body) {
+            test(specs, map.page.replace('.html', '') + ': ' + name, function () {
                 return load(map.page).then(body);
             });
         }
 
         // Working behavior that the fixes must not break.
 
-        mapTest('two rolls and an origin give a destination and payout', function () {
+        mapTest('DEST-001 DEST-002 DEST-003 DEST-004', 'two rolls and an origin give a destination and payout', function () {
             fillDestinations(map);
             equal(text('origin-region'), '(' + map.originRegion + ')', 'Origin region');
             noErrors();
         });
 
-        mapTest('two cities give a route value', function () {
+        mapTest('ROUTE-001', 'two cities give a route value', function () {
             el('btn-routes').click();
             enter('origin-input', map.route[0]);
             enter('destination-input', map.route[1]);
@@ -119,7 +122,7 @@
 
         // Bug: entering a region number before choosing Odd or Even shows "(undefined)".
 
-        mapTest('a region number without Odd or Even shows no region', function () {
+        mapTest('DEST-006', 'a region number without Odd or Even shows no region', function () {
             enter('input-destinations-region', '7');
             equal(text('destination-region'), '', 'Region');
             noErrors();
@@ -127,7 +130,7 @@
 
         // Bug: a city that isn't an exact match shows "(undefined)" and "BAD INPUT".
 
-        mapTest('a lowercase origin works in Destinations', function () {
+        mapTest('DEST-005', 'a lowercase origin works in Destinations', function () {
             rollDestination();
             enter('input-destinations-origin', map.origin.toLowerCase());
             equal(text('origin-region'), '(' + map.originRegion + ')', 'Origin region');
@@ -135,7 +138,7 @@
             noErrors();
         });
 
-        mapTest('lowercase cities work in Routes', function () {
+        mapTest('ROUTE-002', 'lowercase cities work in Routes', function () {
             el('btn-routes').click();
             enter('origin-input', map.route[0].toLowerCase());
             enter('destination-input', map.route[1].toLowerCase());
@@ -143,20 +146,20 @@
             noErrors();
         });
 
-        mapTest('an unknown origin shows no region', function () {
+        mapTest('DEST-008', 'an unknown origin shows no region', function () {
             enter('input-destinations-origin', map.partial);
             equal(text('origin-region'), '', 'Origin region');
             noErrors();
         });
 
-        mapTest('an unknown origin clears the old route value', function () {
+        mapTest('DEST-008', 'an unknown origin clears the old route value', function () {
             fillDestinations(map);
             enter('input-destinations-origin', map.partial);
             equal(text('output-destination-routeValue'), '', 'Route Value');
             noErrors();
         });
 
-        mapTest('an unknown city in Routes clears the old route value', function () {
+        mapTest('ROUTE-003', 'an unknown city in Routes clears the old route value', function () {
             el('btn-routes').click();
             enter('origin-input', map.route[0]);
             enter('destination-input', map.route[1]);
@@ -170,7 +173,7 @@
 
         ['region', 'city'].forEach(function (roll) {
             ['1', '13'].forEach(function (number) {
-                mapTest('a ' + roll + ' roll of ' + number + ' causes no error and clears the old result', function () {
+                mapTest('DEST-007 APP-004', 'a ' + roll + ' roll of ' + number + ' causes no error and clears the old result', function () {
                     fillDestinations(map);
                     enter('input-destinations-' + roll, number);
                     noErrors();
@@ -180,7 +183,7 @@
             });
         });
 
-        mapTest('a region roll of 13 shows no region', function () {
+        mapTest('DEST-006', 'a region roll of 13 shows no region', function () {
             choose('region', 'ODD');
             enter('input-destinations-region', '13');
             equal(text('destination-region'), '', 'Region');
@@ -189,7 +192,7 @@
         // Same problem: removing an input leaves the result it produced on screen.
 
         ['region', 'city'].forEach(function (roll) {
-            mapTest('emptying the ' + roll + ' roll clears the old result', function () {
+            mapTest('DEST-007', 'emptying the ' + roll + ' roll clears the old result', function () {
                 fillDestinations(map);
                 enter('input-destinations-' + roll, '');
                 equal(text('destination-output'), '', 'Destination');
@@ -197,7 +200,7 @@
             });
         });
 
-        mapTest('emptying the origin clears the old route value', function () {
+        mapTest('DEST-008', 'emptying the origin clears the old route value', function () {
             fillDestinations(map);
             enter('input-destinations-origin', '');
             equal(text('output-destination-routeValue'), '', 'Route Value');
@@ -206,7 +209,7 @@
         // Tapping a field empties it, without the browser reporting a change.
 
         ['region', 'city'].forEach(function (roll) {
-            mapTest('tapping the ' + roll + ' roll clears the old result', function () {
+            mapTest('DEST-009 DEST-007', 'tapping the ' + roll + ' roll clears the old result', function () {
                 fillDestinations(map);
                 focus('input-destinations-' + roll);
                 equal(el('input-destinations-' + roll).value, '', 'Roll');
@@ -215,7 +218,7 @@
             });
         });
 
-        mapTest('tapping the origin clears its region and the old route value', function () {
+        mapTest('DEST-009 DEST-008', 'tapping the origin clears its region and the old route value', function () {
             fillDestinations(map);
             focus('input-destinations-origin');
             equal(el('input-destinations-origin').value, '', 'Origin');
@@ -226,7 +229,7 @@
 
         // Keyboard entry: origin, then number, Odd and Even for the region, then the same for the city.
 
-        mapTest('Tab goes through the Destinations fields in order', function () {
+        mapTest('DEST-010', 'Tab goes through the Destinations fields in order', function () {
             var stops = [].filter.call(
                 el('destinations-container').querySelectorAll('input, button, a[href], [tabindex]'),
                 function (e) { return e.tabIndex >= 0; }
@@ -241,7 +244,7 @@
             ].join(', '), 'Tab order');
         });
 
-        mapTest('the numbers are to the left of Odd and Even', function () {
+        mapTest('DEST-011', 'the numbers are to the left of Odd and Even', function () {
             ['region', 'city'].forEach(function (group) {
                 var number = el('input-destinations-' + group).getBoundingClientRect();
                 var odd = groupButton(group, 'ODD').getBoundingClientRect();
@@ -252,7 +255,7 @@
             });
         });
 
-        mapTest('Odd and Even say which one is selected', function () {
+        mapTest('DEST-012', 'Odd and Even say which one is selected', function () {
             function pressed() {
                 return ['ODD', 'EVEN'].map(function (oddEven) {
                     return groupButton('region', oddEven).getAttribute('aria-pressed');
@@ -265,32 +268,64 @@
             equal(pressed(), 'false, true', 'After Even');
         });
 
-        // Bug: switching views clears the inputs but leaves the old region labels.
+        // Bug: switching views cleared the inputs but left the old region labels.
 
-        mapTest('switching views clears the region labels', function () {
+        mapTest('DEST-013', 'opening Destinations starts empty', function () {
             fillDestinations(map);
             el('btn-routes').click();
             el('btn-destinations').click();
-            equal(text('origin-region'), '', 'Origin region');
-            equal(text('destination-region'), '', 'Region');
+            ['input-destinations-origin', 'input-destinations-region', 'input-destinations-city'].forEach(function (id) {
+                equal(el(id).value, '', id);
+            });
+            ['origin-region', 'destination-region', 'destination-output', 'output-destination-routeValue'].forEach(function (id) {
+                equal(text(id), '', id);
+            });
+            equal(frame.contentDocument.querySelectorAll('.grouped-button.btn-success').length, 0, 'Selected buttons');
+        });
+
+        mapTest('ROUTE-004', 'opening Routes starts empty', function () {
+            el('btn-routes').click();
+            enter('origin-input', map.route[0]);
+            enter('destination-input', map.route[1]);
+            equal(text('route-output'), map.route[2], 'Route Value (setup)');
+            el('btn-destinations').click();
+            el('btn-routes').click();
+            ['origin-input', 'destination-input'].forEach(function (id) { equal(el(id).value, '', id); });
+            equal(text('route-output'), '', 'Route Value');
         });
     });
 
-    // Bug: pinch zoom is disabled. iPhones zoom in on text fields smaller than 16px, which is why it was
-    // turned off, so the fields must be at least that big once zooming is allowed.
+    // Bug: pinch zoom was disabled, to stop iPhones zooming in on text fields smaller than 16px.
 
     ['index.html', 'UnitedStates.html', 'UnitedKingdom.html'].forEach(function (page) {
-        test(page.replace('.html', '') + ': pinch zoom is allowed without iPhones zooming in on text fields', function () {
+        test('APP-001', page.replace('.html', '') + ': pinch zoom is allowed', function () {
             return loadAny(page).then(function () {
-                var doc = frame.contentDocument;
-                var viewport = doc.querySelector('meta[name="viewport"]').content;
+                var viewport = frame.contentDocument.querySelector('meta[name="viewport"]').content;
                 if (/maximum-scale|user-scalable\s*=\s*(no|0)/.test(viewport))
                     throw new Error('Zoom is disabled by the viewport setting "' + viewport + '"');
-                doc.querySelectorAll('input:not(.tt-hint)').forEach(function (input) {
+            });
+        });
+    });
+
+    maps.forEach(function (map) {
+        test('APP-002', map.page.replace('.html', '') + ': text fields are at least 16px', function () {
+            return load(map.page).then(function () {
+                var inputs = frame.contentDocument.querySelectorAll('input:not(.tt-hint)');
+                equal(inputs.length, 5, 'Number of text fields');
+                inputs.forEach(function (input) {
                     var size = parseFloat(frame.contentWindow.getComputedStyle(input).fontSize);
                     if (size < 16) throw new Error(input.id + ' text is ' + size + 'px, smaller than 16px');
                 });
             });
+        });
+    });
+
+    test('APP-003', 'index: links to each map', function () {
+        return loadAny('index.html').then(function () {
+            var links = [].map.call(frame.contentDocument.querySelectorAll('a.btn'), function (a) {
+                return a.getAttribute('href');
+            });
+            equal(links.join(', '), 'UnitedStates.html, UnitedKingdom.html', 'Map links');
         });
     });
 
@@ -310,13 +345,14 @@
         var next = tests[results.length];
         if (!next) return finish();
         return Promise.resolve().then(next.body).then(
-            function () { record(next.name, null); },
-            function (e) { record(next.name, e.message); }
+            function () { record(next, null); },
+            function (e) { record(next, e.message); }
         ).then(runNext);
     }
 
-    function record(name, error) {
-        results.push({ name: name, error: error });
+    function record(test, error) {
+        var name = test.name + ' [' + test.specs.join(' ') + ']';
+        results.push({ specs: test.specs, name: name, error: error });
         var item = document.createElement('li');
         item.className = error ? 'fail' : 'pass';
         item.textContent = (error ? 'FAIL ' : 'PASS ') + name + (error ? ': ' + error : '');

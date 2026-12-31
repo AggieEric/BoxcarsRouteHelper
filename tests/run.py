@@ -32,6 +32,11 @@ class Server(ThreadingHTTPServer):
         super().__init__(*args)
         self.finished = threading.Event()
 
+    def handle_error(self, request, client_address):
+        # Chrome closing while a file is still being sent is normal. Report anything else.
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
 
 class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
@@ -57,7 +62,15 @@ def find_chrome():
     sys.exit('Chrome was not found. Set CHROME to its path.')
 
 
-def run(server, url):
+def start_server(root):
+    server = Server(('127.0.0.1', 0), functools.partial(Handler, directory=root))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, 'http://127.0.0.1:%d/tests/index.html' % server.server_port
+
+
+def run(root=ROOT):
+    """Run every test against the site in root. Returns None if they don't finish."""
+    server, url = start_server(root)
     # A temporary profile keeps this separate from any Chrome that is already open.
     profile = tempfile.mkdtemp(prefix='boxcars-tests-')
     chrome = subprocess.Popen(
@@ -69,24 +82,22 @@ def run(server, url):
     finally:
         chrome.terminate()
         chrome.wait()
+        server.shutdown()
+        server.server_close()
         # Chrome's helper processes can still be writing here for a moment.
         shutil.rmtree(profile, ignore_errors=True)
     return server.results
 
 
 def main():
-    server = Server(('127.0.0.1', 0), functools.partial(Handler, directory=ROOT))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = 'http://127.0.0.1:%d/tests/index.html' % server.server_port
-
     if '--serve' in sys.argv:
-        print('Open %s (Ctrl+C to stop)' % url)
+        print('Open %s (Ctrl+C to stop)' % start_server(ROOT)[1])
         try:
             threading.Event().wait()
         except KeyboardInterrupt:
             return 0
 
-    results = run(server, url)
+    results = run()
     if not results:
         print('The tests did not finish within %d seconds.' % TIMEOUT_SECONDS)
         return 1

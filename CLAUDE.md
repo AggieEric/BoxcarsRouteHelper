@@ -1,5 +1,11 @@
 # BoxcarsRouteHelper
 
+## Intent-driven development
+
+Follow `docs/intent/README.md` for anything that changes behavior: agree on the design doc, then atomic specs, then write
+calibrated tests, then code. Get Eric's review of the design and of the specs before moving on. Don't build from an
+unanswered open question. Before opening a PR, run `python3 tests/run.py` and `python3 tests/calibrate.py`.
+
 ## Git workflow
 
 The main branch is `master`. `origin` is `AggieEric/BoxcarsRouteHelper`.
