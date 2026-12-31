@@ -17,6 +17,7 @@ You only need Visual Studio (on Windows) to regenerate the data files with the o
 
 - [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and known issues
 - [Hosting on Fly.io](docs/hosting.md): how to test and deploy the site
+- [Backlog](docs/backlog.md): planned work
 - [Great Britain payoff chart](docs/Boxcars20chart201.pdf) (PDF): the game's own chart, for checking the UK payouts
 
 ## Credits

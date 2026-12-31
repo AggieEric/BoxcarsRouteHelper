@@ -36,10 +36,4 @@ fly deploy --ha=false
 fly deploy
 ```
 
-## Possible later cleanup
-
-None of this is needed for hosting:
-
-- Fix the [known issues](how-it-works.md#known-issues).
-- Replace the Windows-only C# data generator with a cross-platform script.
-- Merge the two map pages, which differ only in the data files they load.
+Planned improvements, including automatic deploys, are in the [backlog](backlog.md).
