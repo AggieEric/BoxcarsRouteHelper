@@ -1,5 +1,5 @@
 # Tests and deploys the site when something that affects it reaches master.
-# Needs the FLY_API_TOKEN secret: see docs/hosting.md.
+# Needs the FLY_API_TOKEN secret: see docs/runbook.md if it expires.
 name: Deploy
 on:
   push:

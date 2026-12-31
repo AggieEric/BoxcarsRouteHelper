@@ -8,8 +8,8 @@ Pushing to `master` deploys the site.
 
 - [x] Run the browser tests on every pull request and before each deploy
 - [x] Deploy only when something that affects the site changes
-- [ ] Create the Fly token and save it on GitHub ([how](hosting.md#the-deploy-token))
-- [ ] Revoke the unused Fly token that `fly launch` created, which lasts until 2141
+- [x] Create the Fly token and save it on GitHub
+- [x] Revoke the unused Fly token that `fly launch` created, which lasts until 2141
 - [ ] See a merge go live by itself
 
 Done when a push to `master` updates the live site and a failed deploy shows up in GitHub.

@@ -42,15 +42,6 @@ To deploy from your own computer instead:
 fly deploy
 ```
 
-### The deploy token
-
-GitHub deploys with a Fly token stored in the repository's `FLY_API_TOKEN` secret. It can manage only this app and
-expires after a year. To create or replace it, without showing it on screen:
-
-```bash
-fly tokens create deploy -a boxcars-route-helper -x 8760h | gh secret set FLY_API_TOKEN --repo AggieEric/BoxcarsRouteHelper
-```
-
-`fly tokens list -a boxcars-route-helper` shows when it expires. Remove old ones with `fly tokens revoke <id>`.
+GitHub deploys with a Fly token that expires after a year. The [runbook](runbook.md) covers creating and replacing it.
 
 Planned improvements are in the [backlog](backlog.md).

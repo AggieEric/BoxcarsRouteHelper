@@ -27,6 +27,7 @@ To watch them in your own browser, run `python3 tests/run.py --serve` and open t
 
 - [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and input handling
 - [Hosting on Fly.io](docs/hosting.md): how to test and deploy the site
+- [Runbook](docs/runbook.md): what to do when deploys fail
 - [Backlog](docs/backlog.md): planned work
 - [Great Britain payoff chart](docs/Boxcars20chart201.pdf) (PDF): the game's own chart, for checking the UK payouts
 
