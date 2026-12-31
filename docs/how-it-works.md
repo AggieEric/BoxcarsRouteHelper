@@ -66,3 +66,6 @@ change calls it. Nothing is updated piecemeal, so an old result can't be left be
 their capitalization. An unknown city or impossible roll shows a blank result.
 
 Text fields are 16px because iPhones zoom in on smaller ones.
+
+The Destinations view can be filled in from the keyboard. Tab completes a city, then moves through the number, Odd
+and Even for the region, and the same for the city. Space selects Odd or Even.

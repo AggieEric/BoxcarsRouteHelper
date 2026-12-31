@@ -56,9 +56,13 @@
         el(id).dispatchEvent(new frame.contentWindow.Event('focus'));
     }
 
+    function groupButton(group, oddEven) {
+        return frame.contentDocument.querySelector(
+            '.grouped-button[data-group="' + group + '"][data-oddeven="' + oddEven + '"]');
+    }
+
     function choose(group, oddEven) {
-        frame.contentDocument.querySelector(
-            '.grouped-button[data-group="' + group + '"][data-oddeven="' + oddEven + '"]').click();
+        groupButton(group, oddEven).click();
     }
 
     // Visible text, with non-breaking spaces and surrounding whitespace removed.
@@ -218,6 +222,47 @@
             equal(text('origin-region'), '', 'Origin region');
             equal(text('output-destination-routeValue'), '', 'Route Value');
             equal(text('destination-output'), map.destination, 'Destination');
+        });
+
+        // Keyboard entry: origin, then number, Odd and Even for the region, then the same for the city.
+
+        mapTest('Tab goes through the Destinations fields in order', function () {
+            var stops = [].filter.call(
+                el('destinations-container').querySelectorAll('input, button, a[href], [tabindex]'),
+                function (e) { return e.tabIndex >= 0; }
+            ).map(function (e) {
+                return e.id || e.dataset.group + ' ' + e.dataset.oddeven;
+            });
+            equal(stops.join(', '), [
+                'input-destinations-origin',
+                'input-destinations-region', 'region ODD', 'region EVEN',
+                'input-destinations-city', 'city ODD', 'city EVEN',
+                'btn-routes'
+            ].join(', '), 'Tab order');
+        });
+
+        mapTest('the numbers are to the left of Odd and Even', function () {
+            ['region', 'city'].forEach(function (group) {
+                var number = el('input-destinations-' + group).getBoundingClientRect();
+                var odd = groupButton(group, 'ODD').getBoundingClientRect();
+                var even = groupButton(group, 'EVEN').getBoundingClientRect();
+                if (!(number.right <= odd.left && odd.right <= even.left + 1))
+                    throw new Error(group + ': the order is not number, Odd, Even');
+                equal(Math.round(number.top), Math.round(odd.top), group + ' row');
+            });
+        });
+
+        mapTest('Odd and Even say which one is selected', function () {
+            function pressed() {
+                return ['ODD', 'EVEN'].map(function (oddEven) {
+                    return groupButton('region', oddEven).getAttribute('aria-pressed');
+                }).join(', ');
+            }
+            equal(pressed(), 'false, false', 'At first');
+            choose('region', 'ODD');
+            equal(pressed(), 'true, false', 'After Odd');
+            choose('region', 'EVEN');
+            equal(pressed(), 'false, true', 'After Even');
         });
 
         // Bug: switching views clears the inputs but leaves the old region labels.

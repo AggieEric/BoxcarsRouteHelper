@@ -55,6 +55,7 @@ var Boxcars = Boxcars || {};
             $("#" + id)
                 .on("change", handler)
                 .bind("typeahead:select", handler)
+                .bind("typeahead:autocomplete", handler)
                 .bind("typeahead:change", handler);
         };
 
@@ -119,7 +120,7 @@ var Boxcars = Boxcars || {};
                 return ".grouped-button[data-group=\"" + groupName + "\"]";
             };
             var clearGroup = function(groupName) {
-                $(getSelectorForGroup(groupName)).addClass(unselectedClass).removeClass(selectedClass);
+                $(getSelectorForGroup(groupName)).addClass(unselectedClass).removeClass(selectedClass).attr("aria-pressed", "false");
             };
             var clear = function() {
                 clearGroup("region");
@@ -128,7 +129,7 @@ var Boxcars = Boxcars || {};
             var setSelectedClasses = function(el) {
                 var groupName = el.data("group");
                 clearGroup(groupName);
-                el.addClass(selectedClass).removeClass(unselectedClass);
+                el.addClass(selectedClass).removeClass(unselectedClass).attr("aria-pressed", "true");
             };
             var clickHandler = function() {
                 setSelectedClasses($(this));
