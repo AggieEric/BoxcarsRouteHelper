@@ -58,7 +58,22 @@ var Boxcars = Boxcars || {};
                 .bind("typeahead:change", handler);
         };
 
+        // Finds a city whatever its capitalization. Returns undefined if there is no such city.
+        var findCity = function(text) {
+            var wanted = text.trim().toLowerCase();
+            return Boxcars.Data.cities.filter(function(city) {
+                return city.toLowerCase() === wanted;
+            })[0];
+        };
+
+        // Shows text in an output element. A blank value keeps the element's height.
+        var show = function(id, text) {
+            document.getElementById(id).textContent = text || "\u00a0";
+        };
+
         return {
+            findCity: findCity,
+            show: show,
             getInputValue: getInputValue,
             handleTypeaheadChange: handleTypeaheadChange
         };
@@ -132,12 +147,10 @@ var Boxcars = Boxcars || {};
             var getSelected = function() {
                 var region = getSelectedForGroup("region");
                 var city = getSelectedForGroup("city");
-                var allValid = region !== "none" && city !== "none";
 
                 return {
                     region: region,
-                    city: city,
-                    allValid: allValid
+                    city: city
                 };
             };
 
@@ -145,6 +158,7 @@ var Boxcars = Boxcars || {};
                 $("#" + id).on("focus", function () {
                     var el = $(this);
                     el.val("");
+                    render();
                 });
             };
 
@@ -153,6 +167,7 @@ var Boxcars = Boxcars || {};
                 $("#" + originId).on("focus", function() {
                     var el = $(this);
                     el.typeahead("val", "");
+                    render();
                 });
                 clearOnFocus("input-destinations-region");
                 clearOnFocus("input-destinations-city");
@@ -172,22 +187,15 @@ var Boxcars = Boxcars || {};
         var regionRollId = "input-destinations-region";
         var cityRollId = "input-destinations-city";
 
-        var setDestinationValue = function(val) {
-            document.getElementById("destination-output").innerHTML = val;
-        };
-
-        var setRouteValue = function(val) {
-            document.getElementById("output-destination-routeValue").innerHTML = val;
-        };
         var clear = function() {
             buttonGroups.clear();
-            setDestinationValue("&nbsp;");
-            setRouteValue("&nbsp;");
             document.getElementById(regionRollId).value = "";
             document.getElementById(cityRollId).value = "";
             $("#" + originId).typeahead("val", "");
+            render();
         };
 
+        // The lookups return undefined when the rolls or city don't match anything.
         var getRegion = function(regionOddEven, regionNumber) {
             var regionKey = regionOddEven + ":" + regionNumber;
             var region = Boxcars.Data.regions[regionKey];
@@ -206,62 +214,36 @@ var Boxcars = Boxcars || {};
             for (var key in Boxcars.Data.destinations) {
                 if (Boxcars.Data.destinations[key].name === cityText) {
                     var region = key.split(':')[0];
-                    console.log(region);
                     return region;
                 }
             }
         };
 
-        var setOriginRegionDisplay = function(text) {
-            document.getElementById("origin-region").innerHTML = text;
-        }
-
-        var onOriginChanged = function() {
-            var origin = Boxcars.Util.getInputValue(originId);
-            if (origin === "") {
-                setOriginRegionDisplay('');
-                return 0;
-            }
-            var region = getRegionForCity(origin);
-            setOriginRegionDisplay('(' + region + ')');
-            onValueChanged();
+        var showRegion = function(id, region) {
+            document.getElementById(id).textContent = region ? "(" + region + ")" : "";
         };
 
-        var onValueChanged = function() {
+        // Works out everything on screen from the current inputs, so no old result can be left behind.
+        var render = function() {
             var buttons = buttonGroups.getSelected();
             var regionRoll = Boxcars.Util.getInputValue(regionRollId);
             var cityRoll = Boxcars.Util.getInputValue(cityRollId);
-
-            if (buttons.region && regionRoll !== "") {
-                document.getElementById('destination-region').innerHTML = '(' + getRegion(buttons.region, regionRoll) + ')';
-            } else {
-                document.getElementById('destination-region').innerHTML = '';
-            }
-
-            var hasAllDestinationInput = buttons.allValid
-                && regionRoll !== ""
-                && cityRoll !== "";
-
-            if (!hasAllDestinationInput)
-                return 0;
-
+            var origin = Boxcars.Util.findCity(Boxcars.Util.getInputValue(originId));
             var destination = getDestination(buttons.region, regionRoll, buttons.city, cityRoll);
-            setDestinationValue(destination.name);
 
-            var origin = Boxcars.Util.getInputValue(originId);
-            if (origin !== "") {
-                var routeValue = Boxcars.Routes.getRouteValue(origin, destination.name);
-                setRouteValue(routeValue);
-            }
-            return 1;
+            showRegion("origin-region", origin && getRegionForCity(origin));
+            showRegion("destination-region", getRegion(buttons.region, regionRoll));
+            Boxcars.Util.show("destination-output", destination && destination.name);
+            Boxcars.Util.show("output-destination-routeValue",
+                origin && destination && Boxcars.Routes.getRouteValue(origin, destination.name));
         };
 
         var attachHandlers = function() {
             buttonGroups.attachHandlers();
-            buttonGroups.onChange(onValueChanged);
-            $("#" + regionRollId).on("change", onValueChanged);
-            $("#" + cityRollId).on("change", onValueChanged);
-            Boxcars.Util.handleTypeaheadChange(originId, onOriginChanged);
+            buttonGroups.onChange(render);
+            $("#" + regionRollId).on("change", render);
+            $("#" + cityRollId).on("change", render);
+            Boxcars.Util.handleTypeaheadChange(originId, render);
 
         };
 
@@ -276,45 +258,31 @@ var Boxcars = Boxcars || {};
         var destinationId = "destination-input";
 
 
-        var setOutput = function(text) {
-            document.getElementById("route-output").innerHTML = text;
-        };
-
         var clear = function() {
             $("#" + originId).typeahead("val", "");
             $("#" + destinationId).typeahead("val", "");
-            setOutput("&nbsp;");
+            render();
         };
 
+        // Returns undefined if either city is unknown.
         var getRouteValue = function (origin, destination) {
             var originIndex = Boxcars.Data.cities.indexOf(origin);
             var destinationIndex = Boxcars.Data.cities.indexOf(destination);
             if (originIndex === -1 || destinationIndex === -1)
-                return "BAD INPUT";
+                return undefined;
 
-            var value = Boxcars.Data.payouts[originIndex][destinationIndex];
-
-            return value;
+            return Boxcars.Data.payouts[originIndex][destinationIndex];
         };
 
-        var onChange = function() {
-            var origin = Boxcars.Util.getInputValue(originId);
-            var destination = Boxcars.Util.getInputValue(destinationId);
-
-            var hasAllInput = origin !== ""
-                && destination !== "";
-
-            if (!hasAllInput)
-                return 0;
-
-            var key = getRouteValue(origin, destination);
-            setOutput(key);
-
-            return 1;
+        var render = function() {
+            var origin = Boxcars.Util.findCity(Boxcars.Util.getInputValue(originId));
+            var destination = Boxcars.Util.findCity(Boxcars.Util.getInputValue(destinationId));
+            Boxcars.Util.show("route-output", getRouteValue(origin, destination));
         };
+
         var attachHandlers = function() {
-            Boxcars.Util.handleTypeaheadChange(originId, onChange);
-            Boxcars.Util.handleTypeaheadChange(destinationId, onChange);
+            Boxcars.Util.handleTypeaheadChange(originId, render);
+            Boxcars.Util.handleTypeaheadChange(destinationId, render);
         };
 
         return {

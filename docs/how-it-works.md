@@ -16,6 +16,7 @@ default settings.
 | `src/BoxcarsRouteHelper/Content`, `Scripts`, `fonts` | Bootstrap 3.3.5 and jQuery 2.1.4, checked in |
 | `src/BoxcarsRouteHelper/Strap.html`, `Bootswatch.html` | Leftover 2015 layout experiments; nothing links to them |
 | `src/JavascriptDataGenerator` | C# tool that writes the data files from the spreadsheet |
+| `tests` | Browser tests, run with `python3 tests/run.py` |
 | `Data/BoxcarsData.xlsx` | **Source of truth** for the game data |
 | `src/BoxcarsData.xlsx` | Older, US-only copy; the generator does not read it |
 
@@ -58,12 +59,10 @@ They are hard-coded to the UK sheets and output files. Regenerating US data mean
 file names (`UK-Payouts` to `Payouts`, `Cities_UK.js` to `Cities.js`, and so on). The US `Payouts` sheet
 also has extra rows below the 67 cities, which the payout generator no longer skips.
 
-## Known issues
+## Input handling
 
-Behavior (each reproduced in a browser):
+Each view has one `render` function that works out everything on screen from the current inputs, and every
+change calls it. Nothing is updated piecemeal, so an old result can't be left behind. Cities match whatever
+their capitalization. An unknown city or impossible roll shows a blank result.
 
-- Entering a region number before choosing Odd or Even shows "(undefined)".
-- A city that isn't an exact match, including `boston` in lowercase, shows "(undefined)" and "BAD INPUT".
-- A roll outside 2 to 12 throws an error and leaves the previous destination on screen.
-- Switching views clears the inputs but leaves the old region labels.
-- Pinch zoom is disabled, a 2015 workaround for iPhones zooming in on text fields.
+Text fields are 16px because iPhones zoom in on smaller ones.

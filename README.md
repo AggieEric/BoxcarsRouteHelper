@@ -13,9 +13,19 @@ Open `src/BoxcarsRouteHelper/index.html` in a browser.
 
 You only need Visual Studio (on Windows) to regenerate the data files with the old C# generator.
 
+## Test it
+
+The tests load the real pages in headless Chrome and need only Python 3 and Chrome:
+
+```bash
+python3 tests/run.py
+```
+
+To watch them in your own browser, run `python3 tests/run.py --serve` and open the address it prints.
+
 ## Documentation
 
-- [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and known issues
+- [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and input handling
 - [Hosting on Fly.io](docs/hosting.md): how to test and deploy the site
 - [Backlog](docs/backlog.md): planned work
 - [Great Britain payoff chart](docs/Boxcars20chart201.pdf) (PDF): the game's own chart, for checking the UK payouts

@@ -14,19 +14,7 @@ Pushing to `master` deploys the site.
 
 Done when a push to `master` updates the live site and a failed deploy shows up in GitHub.
 
-## 2. Fix the input bugs
-
-Details are in [Known issues](how-it-works.md#known-issues).
-
-- [ ] Entering a region number before choosing Odd or Even shows "(undefined)"
-- [ ] A city that isn't an exact match, such as `boston`, shows "(undefined)" and "BAD INPUT"
-- [ ] A roll outside 2 to 12 throws an error and leaves the old destination on screen
-- [ ] Switching views leaves the old region labels behind
-- [ ] Pinch zoom is disabled; re-enable it without bringing back the iPhone zoom on text fields
-
-Done when partial or bad input never shows "undefined", an error or a stale result, checked on a phone.
-
-## 3. Track each player's history within a game
+## 2. Track each player's history within a game
 
 Start a game, add its players, and record each player's trips: origin, destination and payout.
 
@@ -55,7 +43,7 @@ Still open: whether to track only trips, or money as well (purchases, fees and c
 
 ## Later
 
-- [ ] Add a browser test for both maps, to run before each automatic deploy
+- [ ] Run the browser tests before each automatic deploy
 - [ ] Replace the Windows-only C# data generator with a cross-platform script
 - [ ] Merge the two map pages, which differ only in the data files they load
 - [ ] Update or remove the old Bootstrap and jQuery versions
@@ -65,3 +53,4 @@ Still open: whether to track only trips, or money as well (purchases, fees and c
 
 - [x] Host the site on Fly.io (December 2026)
 - [x] Correct the Peterborough to Peebles payout (December 2026)
+- [x] Fix the input bugs and add browser tests (December 2026)

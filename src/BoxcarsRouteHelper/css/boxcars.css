@@ -10,6 +10,9 @@
     margin-bottom: 5px;
 }
 
+/* iPhones zoom in on text fields smaller than 16px. */
+.form-control { font-size: 16px; }
+
 footer p {
     margin-top: 8px;
     text-align: center;
