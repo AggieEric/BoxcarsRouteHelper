@@ -2,21 +2,29 @@
 
 In suggested order. Move finished items to Done.
 
-## 1. Deploy automatically from GitHub
+## 1. Play the whole game online
 
-Pushing to `master` deploys the site.
+Model all of Boxcars, including the board and the players' positions, so that a group can play over the internet.
+Work follows [intent-driven development](intent/README.md): nothing is built until its design and specs are agreed.
 
-- [x] Run the browser tests on every pull request and before each deploy
-- [x] Deploy only when something that affects the site changes
-- [x] Create the Fly token and save it on GitHub
-- [x] Revoke the unused Fly token that `fly launch` created, which lasts until 2141
-- [ ] See a merge go live by itself
+- [x] Set up the process and prove it on the route helper
+- [ ] Answer the questions below
+- [ ] Write the design doc
+- [ ] Break the game into areas, and write specs for the first one
 
-Done when a push to `master` updates the live site and a failed deploy shows up in GitHub.
+To decide first:
 
-## 2. Track each player's history within a game
+- **Rules:** which edition and map come first, and what a complete turn involves
+- **Board:** where the rail lines and the stops between cities will come from; the repo has only cities and payouts
+- **Online play:** live, or turns spread over days, and what happens when someone drops out
+- **Who can play:** a private group, or anyone; a public version needs the publisher's permission considered
+- **Where it lives:** this repo or a new one; it needs a server and a database
+
+## On hold: track each player's history within a game
 
 Start a game, add its players, and record each player's trips: origin, destination and payout.
+
+The online game would record every trip itself, so this may not be needed.
 
 Decided:
 
@@ -55,3 +63,4 @@ Still open: whether to track only trips, or money as well (purchases, fees and c
 - [x] Fix the input bugs and add browser tests (December 2026)
 - [x] Support keyboard entry in the Destinations view (December 2026)
 - [x] Fix the Rio Grande Games link, which redirected to a misspelled page (December 2026)
+- [x] Test every pull request, and deploy automatically from GitHub (December 2026)

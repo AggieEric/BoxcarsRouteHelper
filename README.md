@@ -21,10 +21,17 @@ The tests load the real pages in headless Chrome and need only Python 3 and Chro
 python3 tests/run.py
 ```
 
-To watch them in your own browser, run `python3 tests/run.py --serve` and open the address it prints.
+To check that the tests catch every [spec](docs/intent/README.md) being broken, which takes about half a minute:
+
+```bash
+python3 tests/calibrate.py
+```
+
+To watch the tests in your own browser, run `python3 tests/run.py --serve` and open the address it prints.
 
 ## Documentation
 
+- [Intent-driven development](docs/intent/README.md): how we go from design to specs, tests and code
 - [How it works](docs/how-it-works.md): code layout, data format, where the data comes from, and input handling
 - [Hosting on Fly.io](docs/hosting.md): how to test and deploy the site
 - [Runbook](docs/runbook.md): what to do when deploys fail
