@@ -32,8 +32,25 @@ fly deploy --ha=false
 
 ## Later deploys
 
+Merging to `master` deploys the site. GitHub runs the browser tests first and deploys only if they pass, then checks
+that the live site matches. Changes that don't affect the site, such as docs, don't deploy. The results are on the
+repository's **Actions** tab, where **Deploy** also has a button to run it by hand.
+
+To deploy from your own computer instead:
+
 ```bash
 fly deploy
 ```
 
-Planned improvements, including automatic deploys, are in the [backlog](backlog.md).
+### The deploy token
+
+GitHub deploys with a Fly token stored in the repository's `FLY_API_TOKEN` secret. It can manage only this app and
+expires after a year. To create or replace it, without showing it on screen:
+
+```bash
+fly tokens create deploy -a boxcars-route-helper -x 8760h | gh secret set FLY_API_TOKEN --repo AggieEric/BoxcarsRouteHelper
+```
+
+`fly tokens list -a boxcars-route-helper` shows when it expires. Remove old ones with `fly tokens revoke <id>`.
+
+Planned improvements are in the [backlog](backlog.md).

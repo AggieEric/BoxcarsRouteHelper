@@ -6,11 +6,11 @@ In suggested order. Move finished items to Done.
 
 Pushing to `master` deploys the site.
 
-- [ ] Review and commit `.github/workflows/fly-deploy.yml`, which `fly launch` generated
-- [ ] Create a Fly deploy token limited to this app, with an expiry date, and save it as the `FLY_API_TOKEN`
-      secret on the GitHub fork
-- [ ] Enable Actions on the fork, if GitHub has them turned off
-- [ ] Skip deploys when only docs change
+- [x] Run the browser tests on every pull request and before each deploy
+- [x] Deploy only when something that affects the site changes
+- [ ] Create the Fly token and save it on GitHub ([how](hosting.md#the-deploy-token))
+- [ ] Revoke the unused Fly token that `fly launch` created, which lasts until 2141
+- [ ] See a merge go live by itself
 
 Done when a push to `master` updates the live site and a failed deploy shows up in GitHub.
 
@@ -43,7 +43,6 @@ Still open: whether to track only trips, or money as well (purchases, fees and c
 
 ## Later
 
-- [ ] Run the browser tests before each automatic deploy
 - [ ] Replace the Windows-only C# data generator with a cross-platform script
 - [ ] Merge the two map pages, which differ only in the data files they load
 - [ ] Update or remove the old Bootstrap and jQuery versions

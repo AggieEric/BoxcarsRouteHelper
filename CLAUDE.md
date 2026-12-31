@@ -21,3 +21,4 @@ git push origin master
 ```
 
 - Merge only when Eric asks.
+- Merging deploys: GitHub tests and publishes `master` when the site changes. Merge only after the PR's tests pass.
